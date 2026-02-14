@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Baby ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    background: linear-gradient(to bottom, #ffe6f2, #fff0f5);
+    overflow-x: hidden;
+    text-align: center;
+    color: #ff4d88;
+}
+
+/* Sections */
+section {
+    min-height: 100vh;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Buttons */
+button {
+    padding: 12px 25px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 10px;
+}
+
+.pink-btn {
+    background-color: #ff99cc;
+    color: white;
+}
+
+.white-btn {
+    background-color: white;
+    color: #ff4d88;
+    border: 2px solid #ff99cc;
+}
+
+/* Input */
+input {
+    padding: 10px;
+    border-radius: 20px;
+    border: 2px solid #ff99cc;
+    text-align: center;
+}
+
+/* Floating Hearts */
+.heart {
+    position: fixed;
+    bottom: -10px;
+    animation: float 5s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-100vh); opacity: 0; }
+}
+
+/* Popup */
+#popup {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 0 20px pink;
+    z-index: 1000;
+}
+
+/* Password screen visible first */
+#passwordScreen {
+    display: flex;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Confetti Library -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<!-- PASSWORD SCREEN -->
+<section id="passwordScreen">
+    <h1>Enter Password to Access 😌💗</h1>
+    <input type="password" id="passwordInput" placeholder="Enter password">
+    <button class="pink-btn" onclick="checkPassword()">Unlock 💕</button>
+
+    <p style="font-size:0.9rem; opacity:0.7;">
+        Hint: the password is what I call you when I’m mad 😏
+    </p>
+
+    <p id="errorMsg"></p>
+</section>
+
+<!-- WELCOME -->
+<section id="welcome">
+    <h1>Open only if you want to be a joru ka gulaam forever 😌💗</h1>
+    <button class="pink-btn" onclick="nextSection('letter')">Open 💕</button>
+</section>
+
+<!-- LETTER -->
+<section id="letter">
+    <h1>Hi babyyyyy! 🥰</h1>
+    <p style="max-width:500px;">
+        I just had to do it because I want you to experience what I EXPERIENCED in the morning 🥰  
+        A total breath hold moment.  
+        There are unlimited reasons why I love you, I’d end up writing a book or two if I sit to state all those up for you to count.  
+        Happy Valentine’s my baby ❤️  
+        <br><br>
+        Yours since 30th May 2024 💕  
+        — Your Wolfie
+    </p>
+
+    <h2>We’ve been together for:</h2>
+    <p id="countdown" style="font-size:1.2rem;"></p>
+
+    <button class="pink-btn" onclick="nextSection('reasons')">Next 💖</button>
+</section>
+
+<!-- REASONS -->
+<section id="reasons">
+    <h1>5 Reasons I Love You, Niggu 💗</h1>
+    <ul style="list-style:none; padding:0; font-size:1.2rem;">
+        <li>🌸 You are caring</li>
+        <li>🌸 You are funny</li>
+        <li>🌸 You are cute</li>
+        <li>🌸 You are loving</li>
+        <li>🌸 You’re my baby</li>
+    </ul>
+
+    <button class="pink-btn" onclick="nextSection('game')">One More Thing 😌</button>
+</section>
+
+<!-- GAME -->
+<section id="game" style="position:relative;">
+    <h1>Do you love me? 😏 (dare to click no)</h1>
+
+    <button class="pink-btn" onclick="celebrateLove()">Yes 😍</button>
+    <button class="white-btn" id="noBtn">No 😈</button>
+</section>
+
+<!-- SECRET POPUP -->
+<div id="popup">
+    <h2>SECRET UNLOCKED 💕</h2>
+    <p>
+        You thought I wouldn’t hide something? 😏  
+        I love you more than you’ll ever understand, Niggu.  
+        You’re stuck with me forever 😌💗
+    </p>
+    <button class="pink-btn" onclick="closePopup()">Close 💗</button>
+</div>
+
+<script>
+
+/* PASSWORD CHECK */
+function checkPassword() {
+    const password = document.getElementById("passwordInput").value;
+    if (password === "asshole") {
+        document.getElementById("passwordScreen").style.display = "none";
+        document.getElementById("welcome").style.display = "flex";
+    } else {
+        document.getElementById("errorMsg").innerText =
+        "Wrong password 😈 try again idiot";
+    }
+}
+
+/* SECTION NAVIGATION */
+function nextSection(id) {
+    document.querySelectorAll("section").forEach(sec => sec.style.display="none");
+    document.getElementById(id).style.display="flex";
+}
+
+/* RUNNING NO BUTTON */
+const noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseover", function() {
+    noBtn.style.position = "absolute";
+    noBtn.style.top = Math.random() * 80 + "%";
+    noBtn.style.left = Math.random() * 80 + "%";
+});
+
+/* FLOATING HEARTS */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💗";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+}
+setInterval(createHeart, 500);
+
+/* COUNTDOWN */
+const startDate = new Date("May 30, 2024 00:00:00").getTime();
+setInterval(function() {
+    const now = new Date().getTime();
+    const diff = now - startDate;
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diff / (1000 * 60)) % 60);
+
+    document.getElementById("countdown").innerHTML =
+        days + " days 💕 " + hours + " hours 💗 " + minutes + " minutes";
+}, 1000);
+
+/* SECRET POPUP AFTER 5 CLICKS */
+let clickCount = 0;
+document.body.addEventListener("click", function() {
+    clickCount++;
+    if (clickCount === 5) {
+        document.getElementById("popup").style.display = "block";
+    }
+});
+
+function closePopup() {
+    document.getElementById("popup").style.display = "none";
+}
+
+/* CONFETTI */
+function celebrateLove() {
+    confetti({
+        particleCount: 200,
+        spread: 100,
+        origin: { y: 0.6 }
+    });
+    alert("I knew it 😌💗 I love you moreeeeee!");
+}
+
+</script>
+
+</body>
+</html>
